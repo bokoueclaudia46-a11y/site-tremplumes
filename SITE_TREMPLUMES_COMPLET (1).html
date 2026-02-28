@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TremPlumes Éditions - De l'idée au livre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bleu-petrole: #4a9aa0;
+            --petrole-fonce: #2d6a7d;
+            --terracotta: #e07a5f;
+            --orange: #e07a5f;
+            --blanc: #ffffff;
+            --gris-clair: #f5f7fa;
+            --texte-fonce: #2c3e50;
+            --texte-gris: #5a6c7d;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--texte-fonce);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--bleu-petrole);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        
+        .logo-text {
+            color: var(--blanc);
+            font-size: 1.5em;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .logo-accent {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.05em;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--petrole-fonce) 0%, var(--bleu-petrole) 100%);
+            color: var(--blanc);
+            padding: 100px 30px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-accent {
+            color: var(--orange);
+        }
+        
+        .hero-slogan {
+            font-size: 1.6em;
+            color: var(--orange);
+            font-style: italic;
+            font-weight: 300;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 50px;
+        }
+        
+        .hero-description {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.95);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.15em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(241, 138, 94, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 138, 94, 0.4);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5em;
+            color: var(--bleu-petrole);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2em;
+            color: var(--texte-gris);
+            text-align: center;
+            max-width: 700px;
+            margin: -40px auto 60px;
+            line-height: 1.8;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+        
+        .card {
+            background: var(--blanc);
+            border: 2px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .card:hover {
+            border-color: var(--orange);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--orange);
+            border-radius: 15px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+        }
+        
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .card p {
+            color: var(--texte-gris);
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        /* Process Timeline */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: var(--blanc);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--orange);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--orange);
+            min-width: 70px;
+        }
+        
+        .step-content h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        
+        .step-content p {
+            color: var(--texte-gris);
+            line-height: 1.7;
+        }
+        
+        /* Book Grid */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+        
+        .book-card {
+            background: var(--blanc);
+            border: 2px solid #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .book-cover {
+            height: 300px;
+            background: linear-gradient(135deg, var(--bleu-petrole), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+        }
+        
+        .book-info {
+            padding: 25px;
+        }
+        
+        .book-category {
+            color: var(--orange);
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .book-title {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .book-author {
+            color: var(--texte-gris);
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 2px solid #e5e7eb;
+        }
+        
+        .book-price {
+            font-family: 'Poppins', sans-serif;
+            color: var(--orange);
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+        
+        .book-btn {
+            background: var(--bleu-petrole);
+            color: var(--blanc);
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .book-btn:hover {
+            background: var(--petrole-fonce);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--gris-clair);
+            border-radius: 20px;
+        }
+        
+        .empty-icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+        }
+        
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state p {
+            color: var(--texte-gris);
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .value-card {
+            background: var(--blanc);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        .value-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+        }
+        
+        .value-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+        
+        .value-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .value-card p {
+            color: var(--texte-gris);
+            line-height: 1.7;
+            font-size: 1em;
+        }
+        
+        /* Requirements Grid */
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .requirement-box {
+            background: var(--blanc);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--orange);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+        
+        .requirement-box h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .requirement-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .requirement-box li {
+            color: var(--texte-gris);
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1em;
+        }
+        
+        .requirement-box li:before {
+            content: "•";
+            color: var(--orange);
+            font-weight: bold;
+            font-size: 1.3em;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info-box {
+            background: linear-gradient(135deg, var(--bleu-petrole), var(--petrole-fonce));
+            color: var(--blanc);
+            padding: 45px;
+            border-radius: 20px;
+        }
+        
+        .contact-info-box h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--orange);
+            font-size: 2.2em;
+            margin-bottom: 35px;
+        }
+        
+        .contact-item {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item-icon {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--orange);
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+        
+        .contact-item p {
+            opacity: 0.95;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+        
+        /* Form */
+        .form-container {
+            background: var(--blanc);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+        
+        .form-container h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        
+        .form-field {
+            margin-bottom: 25px;
+        }
+        
+        .form-field label {
+            display: block;
+            color: var(--bleu-petrole);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--bleu-petrole);
+        }
+        
+        .form-field textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 16px 45px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.15em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(241, 138, 94, 0.3);
+        }
+        
+        /* FAQ */
+        .faq-section {
+            margin-top: 60px;
+        }
+        
+        .faq-item {
+            background: var(--blanc);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--orange);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+        
+        .faq-item h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--bleu-petrole);
+            font-size: 1.3em;
+            margin-bottom: 12px;
+        }
+        
+        .faq-item p {
+            color: var(--texte-gris);
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        /* Story Section */
+        .story-box {
+            background: var(--blanc);
+            padding: 45px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 2px solid #e5e7eb;
+        }
+        
+        .story-box p {
+            color: var(--texte-gris);
+            line-height: 1.9;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .vision-box {
+            background: linear-gradient(135deg, var(--petrole-fonce), var(--bleu-petrole));
+            color: var(--blanc);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .vision-box h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--orange);
+            font-size: 2.5em;
+            margin-bottom: 25px;
+        }
+        
+        .vision-box p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--petrole-fonce);
+            color: var(--blanc);
+            padding: 60px 30px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 25px;
+            color: var(--orange);
+            font-size: 1.3em;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+            line-height: 1.7;
+        }
+        
+        .footer-section a:hover {
+            color: var(--orange);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cards-grid,
+            .book-grid,
+            .requirements-grid,
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero-slogan {
+                font-size: 1.3em;
+            }
+            
+            .cards-grid,
+            .book-grid,
+            .requirements-grid,
+            .values-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-section">
+                <img src="logo.png" alt="TremPlumes Éditions" class="logo-img">
+                <div class="logo-text">Trem<span class="logo-accent">Plumes</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#catalogue">Catalogue</a></li>
+                <li><a href="#publier">Publier</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <h1>Trem<span class="hero-accent">Plumes</span> Éditions</h1>
+        <p class="hero-slogan">De l'idée au livre</p>
+        <p class="hero-description">
+            La plateforme d'édition numérique qui permet aux étudiants africains francophones 
+            de publier, diffuser et valoriser leurs ouvrages dans un cadre professionnel et accessible.
+        </p>
+        <a href="#publier" class="cta-button">Publiez votre ouvrage</a>
+    </section>
+
+    <!-- Pourquoi TremPlumes -->
+    <section class="section">
+        <h2 class="section-title">Pourquoi choisir TremPlumes ?</h2>
+        <p class="section-subtitle">
+            Une maison d'édition numérique pensée pour les étudiants, par des étudiants
+        </p>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Accessible</h3>
+                <p>Prix abordables (3-15€) adaptés au marché étudiant africain, contre 50-100€ ailleurs</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <h3>Équitable</h3>
+                <p>60% des revenus reversés aux auteurs contre seulement 12% chez nos concurrents</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🎓</div>
+                <h3>Spécialisé</h3>
+                <p>Plateforme pensée pour et par des étudiants africains francophones</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Diffusion globale</h3>
+                <p>Vos ouvrages accessibles partout dans le monde, format 100% numérique</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">✨</div>
+                <h3>Qualité</h3>
+                <p>Ligne éditoriale exigeante et accompagnement personnalisé</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Communauté</h3>
+                <p>Rejoignez une communauté active d'auteurs étudiants engagés</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="section" style="background: var(--gris-clair);">
+        <h2 class="section-title">Comment ça marche ?</h2>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Soumettez votre manuscrit</h3>
+                    <p>Envoyez-nous votre ouvrage via notre formulaire en ligne. Formats acceptés : Word, PDF. Soumission 100% gratuite.</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Évaluation éditoriale</h3>
+                    <p>Notre comité analyse votre contenu selon nos critères de qualité. Réponse sous 6 semaines maximum.</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Mise en forme professionnelle</h3>
+                    <p>Nous créons la couverture et mettons en forme votre ouvrage en formats PDF et ePub.</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Publication et diffusion</h3>
+                    <p>Votre ouvrage est publié et accessible. Vous suivez vos ventes en temps réel et recevez 60% des revenus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue -->
+    <section class="section" id="catalogue">
+        <h2 class="section-title">Notre Catalogue</h2>
+        
+        <div class="empty-state">
+            <div class="empty-icon">📚</div>
+            <h3>Catalogue en construction</h3>
+            <p>
+                Nos premiers ouvrages seront bientôt disponibles !<br>
+                Vous êtes auteur ? Soyez parmi les premiers à publier avec nous.
+            </p>
+            <a href="#publier" class="cta-button">Soumettre votre manuscrit</a>
+        </div>
+        
+        <h3 style="margin-top: 70px; color: var(--bleu-petrole); font-size: 1.8em; text-align: center; font-family: 'Poppins', sans-serif;">
+            Aperçu du catalogue à venir
+        </h3>
+        
+        <div class="book-grid" style="margin-top: 40px;">
+            <div class="book-card">
+                <div class="book-cover">📖</div>
+                <div class="book-info">
+                    <div class="book-category">Essai</div>
+                    <div class="book-title">L'Entrepreneuriat Étudiant en Afrique</div>
+                    <div class="book-author">par Marie K.</div>
+                    <div class="book-footer">
+                        <div class="book-price">5€</div>
+                        <a href="#" class="book-btn">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-cover">📝</div>
+                <div class="book-info">
+                    <div class="book-category">Guide</div>
+                    <div class="book-title">Réussir son Master</div>
+                    <div class="book-author">par Ahmed D.</div>
+                    <div class="book-footer">
+                        <div class="book-price">7€</div>
+                        <a href="#" class="book-btn">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-cover">🌍</div>
+                <div class="book-info">
+                    <div class="book-category">Chronique</div>
+                    <div class="book-title">Campus & Société</div>
+                    <div class="book-author">par Fatou N.</div>
+                    <div class="book-footer">
+                        <div class="book-price">4€</div>
+                        <a href="#" class="book-btn">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publier -->
+    <section class="section" style="background: var(--gris-clair);" id="publier">
+        <h2 class="section-title">Publier avec TremPlumes</h2>
+        
+        <h3 style="color: var(--bleu-petrole); font-size: 2em; text-align: center; margin-bottom: 40px; font-family: 'Poppins', sans-serif;">Critères de Publication</h3>
+        
+        <div class="requirements-grid">
+            <div class="requirement-box">
+                <h3>✅ Qui peut publier ?</h3>
+                <ul>
+                    <li>Étudiants universitaires</li>
+                    <li>Licence, Master, Doctorat</li>
+                    <li>Jeunes diplômés</li>
+                    <li>Tous domaines confondus</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-box">
+                <h3>📝 Types de contenus</h3>
+                <ul>
+                    <li>Essais et réflexions</li>
+                    <li>Chroniques étudiantes</li>
+                    <li>Guides pratiques</li>
+                    <li>Travaux académiques</li>
+                    <li>Récits d'expérience</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-box">
+                <h3>📏 Format recommandé</h3>
+                <ul>
+                    <li>Longueur : 30-150 pages</li>
+                    <li>Langue : Français</li>
+                    <li>Format : Word, PDF</li>
+                    <li>Contenu original</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-box">
+                <h3>⚖️ Règles éditoriales</h3>
+                <ul>
+                    <li>Zéro plagiat</li>
+                    <li>Contenu respectueux</li>
+                    <li>Clarté et accessibilité</li>
+                    <li>Droits d'auteur respectés</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="max-width: 900px; margin: 60px auto 0;">
+            <h3 style="color: var(--bleu-petrole); font-size: 2em; text-align: center; margin-bottom: 40px; font-family: 'Poppins', sans-serif;">Le Processus en 4 Étapes</h3>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Soumission</h3>
+                        <p>Remplissez le formulaire avec les informations sur votre manuscrit. Joignez votre fichier (Word ou PDF). Soumission gratuite.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Évaluation (6 semaines max)</h3>
+                        <p>Notre comité éditorial analyse votre contenu. Nous vous recontactons avec notre décision ou des suggestions d'amélioration.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Mise en forme (2-3 semaines)</h3>
+                        <p>Si accepté, nous créons la couverture et préparons les formats numériques (PDF et ePub).</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Publication</h3>
+                        <p>Votre ouvrage est publié et disponible. Vous recevez 60% des ventes et suivez vos statistiques en temps réel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container" style="max-width: 800px; margin: 70px auto 0;">
+            <h3>Formulaire de Soumission</h3>
+            
+            <div class="form-field">
+                <label>Nom complet *</label>
+                <input type="text" placeholder="Votre nom">
+            </div>
+            
+            <div class="form-field">
+                <label>Email *</label>
+                <input type="email" placeholder="votre@email.com">
+            </div>
+            
+            <div class="form-field">
+                <label>Titre de l'ouvrage *</label>
+                <input type="text" placeholder="Le titre de votre livre">
+            </div>
+            
+            <div class="form-field">
+                <label>Type de contenu *</label>
+                <select>
+                    <option>-- Sélectionnez --</option>
+                    <option>Essai / Réflexion</option>
+                    <option>Chronique</option>
+                    <option>Guide pratique</option>
+                    <option>Travail académique</option>
+                    <option>Récit d'expérience</option>
+                </select>
+            </div>
+            
+            <div class="form-field">
+                <label>Résumé de votre ouvrage (max 300 mots) *</label>
+                <textarea placeholder="Présentez brièvement votre ouvrage..."></textarea>
+            </div>
+            
+            <button class="submit-btn">Soumettre mon manuscrit</button>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="section" id="apropos">
+        <h2 class="section-title">À Propos de TremPlumes</h2>
+        
+        <div class="story-box">
+            <p>
+                <strong>TremPlumes Éditions</strong> est née d'une observation simple : de nombreux étudiants africains 
+                francophones produisent, au cours de leur parcours académique, des travaux de grande qualité qui 
+                restent pourtant confinés à un cadre universitaire restreint, sans véritable valorisation ni diffusion.
+            </p>
+            <p>
+                Face à ce constat et à l'inaccessibilité du modèle d'édition traditionnel pour les jeunes auteurs 
+                (royalties de 12% chez les concurrents, prix prohibitifs de 50-100€), nous avons décidé de créer 
+                une alternative : une maison d'édition numérique indépendante, accessible, équitable et professionnelle.
+            </p>
+        </div>
+        
+        <div class="vision-box">
+            <h3>Notre Vision</h3>
+            <p>
+                Devenir la plateforme de référence de l'édition numérique étudiante en Afrique francophone, 
+                en facilitant l'accès à la publication, à la diffusion et à la valorisation des œuvres produites 
+                par les étudiants.
+            </p>
+        </div>
+        
+        <h3 style="color: var(--bleu-petrole); font-size: 2.2em; text-align: center; margin: 60px 0 40px; font-family: 'Poppins', sans-serif;">Nos Valeurs</h3>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🎓</div>
+                <h3>Accessibilité</h3>
+                <p>Prix abordables (3-15€) pour les lecteurs et publication gratuite pour les auteurs</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">⚖️</div>
+                <h3>Équité</h3>
+                <p>60% des revenus reversés aux auteurs contre 12% chez les concurrents traditionnels</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">✨</div>
+                <h3>Qualité</h3>
+                <p>Ligne éditoriale exigeante qui garantit la qualité tout en respectant la voix unique de chaque auteur</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">🌍</div>
+                <h3>Impact</h3>
+                <p>Contribuer à la diffusion du savoir et à la valorisation de l'intelligence étudiante africaine</p>
+            </div>
+        </div>
+        
+        <div class="story-box" style="margin-top: 60px; background: var(--gris-clair); border: none;">
+            <h3 style="color: var(--bleu-petrole); font-size: 1.8em; margin-bottom: 20px; font-family: 'Poppins', sans-serif;">L'Équipe</h3>
+            <p>
+                TremPlumes Éditions est portée par deux étudiantes en Master en Management de Projets à l'Université Senghor, 
+                passionnées par l'édition, la valorisation du savoir étudiant et l'entrepreneuriat numérique 
+                en Afrique francophone.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" style="background: var(--gris-clair);" id="contact">
+        <h2 class="section-title">Contactez-nous</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-info-box">
+                <h3>Restons en contact</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <h4>Email</h4>
+                    <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="12717d7c66737166526660777f627e677f77613c717d7f">[email&#160;protected]</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <h4>Téléphone</h4>
+                    <p>+229 XX XX XX XX</p>
+                    <p style="font-size: 0.9em; opacity: 0.85;">(À venir - Lundi-Vendredi, 9h-17h GMT+1)</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <h4>Adresse</h4>
+                    <p>Université Senghor<br>Alexandrie, Égypte</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">🌐</div>
+                    <h4>Réseaux Sociaux</h4>
+                    <p>
+                        Facebook: @TremPlumesEditions<br>
+                        Instagram: @tremplumes<br>
+                        LinkedIn: TremPlumes Éditions
+                    </p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <h3>Envoyez-nous un message</h3>
+                
+                <div class="form-field">
+                    <label>Nom complet *</label>
+                    <input type="text" placeholder="Votre nom">
+                </div>
+                
+                <div class="form-field">
+                    <label>Email *</label>
+                    <input type="email" placeholder="votre@email.com">
+                </div>
+                
+                <div class="form-field">
+                    <label>Sujet *</label>
+                    <select>
+                        <option>-- Sélectionnez --</option>
+                        <option>Question sur la publication</option>
+                        <option>Question sur le catalogue</option>
+                        <option>Proposition de partenariat</option>
+                        <option>Problème technique</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label>Message *</label>
+                    <textarea placeholder="Votre message..."></textarea>
+                </div>
+                
+                <button class="submit-btn">Envoyer le message</button>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h3 style="color: var(--bleu-petrole); font-size: 2.2em; text-align: center; margin-bottom: 40px; font-family: 'Poppins', sans-serif;">Questions Fréquentes</h3>
+            
+            <div class="faq-item">
+                <h4>Combien coûte la publication ?</h4>
+                <p>
+                    La soumission de manuscrit est 100% gratuite. Nous fonctionnons sur un modèle de partage 
+                    des revenus : vous touchez 60% des ventes de votre ouvrage (contre 12% chez nos concurrents 
+                    comme Éditions Universitaires Européennes).
+                </p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Quel est le délai de publication ?</h4>
+                <p>
+                    Après acceptation de votre manuscrit, comptez environ 8 à 10 semaines pour l'ensemble du processus 
+                    (mise en forme, création de la couverture, conversion en formats numériques et publication finale).
+                </p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Puis-je publier si je ne suis plus étudiant ?</h4>
+                <p>
+                    Oui ! Les jeunes diplômés peuvent également publier avec nous, surtout s'il s'agit 
+                    de travaux réalisés pendant leurs études.
+                </p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Pourquoi choisir TremPlumes plutôt qu'Éditions Universitaires Européennes (EUE) ?</h4>
+                <p>
+                    Contrairement à EUE qui reverse seulement 12% aux auteurs et vend les ouvrages 50-100€, 
+                    nous reversons 60% aux auteurs et nos ouvrages coûtent entre 3-15€, rendant la lecture 
+                    accessible aux étudiants africains. De plus, nous offrons un accompagnement éditorial 
+                    et une ligne éditoriale exigeante, contrairement à EUE qui accepte presque tout sans sélection.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TremPlumes Éditions</h3>
+                <p>Plateforme d'édition numérique pour étudiants africains francophones</p>
+                <p style="margin-top: 20px; font-style: italic; color: var(--orange);">De l'idée au livre</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="#accueil">Accueil</a>
+                <a href="#catalogue">Catalogue</a>
+                <a href="#publier">Publier avec nous</a>
+                <a href="#apropos">À propos</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Ressources</h3>
+                <a href="#">Ligne éditoriale</a>
+                <a href="#">FAQ</a>
+                <a href="#">Mentions légales</a>
+                <a href="#">Conditions générales</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Suivez-nous</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom
